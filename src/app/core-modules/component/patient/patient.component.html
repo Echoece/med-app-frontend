@@ -1,0 +1,96 @@
+<!-- patient.component.html -->
+<p-toolbar styleClass="mb-6">
+    <ng-template #start>
+        <p-button label="New" icon="pi pi-plus" severity="secondary" class="mr-2" (onClick)="openNew()" />
+        <p-button severity="secondary" label="Delete" icon="pi pi-trash" outlined (onClick)="deleteSelectedProducts()" [disabled]="!selectedProducts || !selectedProducts.length" />
+    </ng-template>
+
+    <ng-template #end>
+        <p-button label="Export" icon="pi pi-upload" severity="secondary" (onClick)="exportCSV()" />
+    </ng-template>
+</p-toolbar>
+
+<p-table
+    #dt
+    [value]="products()"
+    [rows]="10"
+    [columns]="cols"
+    [paginator]="true"
+    [globalFilterFields]="['name', 'country.name', 'representative.name', 'category']"
+    [tableStyle]="{ 'min-width': '75rem' }"
+    [(selection)]="selectedProducts"
+    [rowHover]="true"
+    dataKey="id"
+    currentPageReportTemplate="Showing {first} to {last} of {totalRecords} patients"
+    [showCurrentPageReport]="true"
+    [rowsPerPageOptions]="[10, 20, 30]"
+>
+<!--<div class="patient-form">-->
+<!--    <h2>Create New Patient</h2>-->
+
+<!--    <form (ngSubmit)="onSubmit()">-->
+<!--        <div>-->
+<!--            <label for="patientName">Name:</label>-->
+<!--            <input-->
+<!--                id="patientName"-->
+<!--                type="text"-->
+<!--                [(ngModel)]="newPatient.patientName"-->
+<!--                name="patientName"-->
+<!--                required-->
+<!--            />-->
+<!--        </div>-->
+
+<!--        <div>-->
+<!--            <label for="email">Email:</label>-->
+<!--            <input-->
+<!--                id="email"-->
+<!--                type="email"-->
+<!--                [(ngModel)]="newPatient.email"-->
+<!--                name="email"-->
+<!--                required-->
+<!--            />-->
+<!--        </div>-->
+
+<!--        <div>-->
+<!--            <label for="phoneNo">Phone:</label>-->
+<!--            <input-->
+<!--                id="phoneNo"-->
+<!--                type="text"-->
+<!--                [(ngModel)]="newPatient.phoneNo"-->
+<!--                name="phoneNo"-->
+<!--                required-->
+<!--            />-->
+<!--        </div>-->
+
+<!--        <div>-->
+<!--            <label for="age">Age:</label>-->
+<!--            <input-->
+<!--                id="age"-->
+<!--                type="number"-->
+<!--                [(ngModel)]="newPatient.age"-->
+<!--                name="age"-->
+<!--                required-->
+<!--            />-->
+<!--        </div>-->
+
+<!--        <div>-->
+<!--            <label for="gender">Gender:</label>-->
+<!--            <select [(ngModel)]="newPatient.gender" name="gender">-->
+<!--                <option value="MALE">Male</option>-->
+<!--                <option value="FEMALE">Female</option>-->
+<!--            </select>-->
+<!--        </div>-->
+
+<!--        <div>-->
+<!--            <label for="address">Address:</label>-->
+<!--            <input-->
+<!--                id="address"-->
+<!--                type="text"-->
+<!--                [(ngModel)]="newPatient.address"-->
+<!--                name="address"-->
+<!--            />-->
+<!--        </div>-->
+
+<!--        <button type="submit">Create Patient</button>-->
+<!--    </form>-->
+<!--</div>-->

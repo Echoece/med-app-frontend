@@ -6,6 +6,7 @@ import { Notfound } from './app/pages/notfound/notfound';
 import { AuthGuard } from './app/core-modules/interceptor/guard/auth.guard';
 import { Dashboard } from './app/pages/dashboard/dashboard';
 import { DashboardComponent } from './app/core-modules/component/dashboard/dashboard.component';
+import { PatientComponent } from './app/core-modules/component/patient/patient.component';
 
 export const appRoutes: Routes = [
     {
@@ -17,6 +18,7 @@ export const appRoutes: Routes = [
             { path: 'documentation', component: Documentation, canActivate: [AuthGuard] },
             { path: 'pages', loadChildren: () => import('./app/pages/pages.routes') },
             { path: 'v1/dashboard', component: DashboardComponent },
+            { path: 'v1/patient', component: PatientComponent },
         ],
     },
     { path: 'landing', component: Landing },

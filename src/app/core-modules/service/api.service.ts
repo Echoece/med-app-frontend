@@ -3,7 +3,20 @@ import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { environment } from '../../../environment/environment';
 import { Observable } from 'rxjs';
 
-
+/**
+ *  Api service let us make http calls,
+ *
+ *  -> It will add the baseUrl and version automatically, we just need to specify the
+ *     endpoints. For example: we can specify baseUrl : http://localhost:5000/ and urlVersion: api/v1 in environment file.
+ *     we can then call the get method with url: user, it will build the url as http://localhost:5000/api/v1/user.
+ *
+ *  -> we can configure the base url to different one as well using the skipBaseUrl boolean variable, for example:
+ *     we can pass url: https://dev.supercards.ca/cards and skipBaseUrl: true.
+ *
+ *  -> we can pass http params and headers as well.
+ *
+ *  -> error are not handled here, Http interceptor is used to handle errors and prepare an error message.
+ * */
 @Injectable({ providedIn: 'root' })
 export class ApiService {
     private baseUrl = environment.baseUrl + environment.urlVersion;

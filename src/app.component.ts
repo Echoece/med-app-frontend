@@ -1,6 +1,5 @@
 import { Component } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { MessageService } from 'primeng/api';
 import { HttpErrorInterceptor } from './app/core-modules/interceptor/httpError.interceptor';
 import { HTTP_INTERCEPTORS } from '@angular/common/http';
 import { AuthInterceptor } from './app/core-modules/interceptor/auth.interceptor';

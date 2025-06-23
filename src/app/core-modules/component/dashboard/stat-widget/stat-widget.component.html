@@ -1,21 +1,15 @@
-<div class="grid gap-4 grid-cols-[repeat(auto-fit,minmax(250px,1fr))]">
-
-    <div class="card mb-0" *ngFor="let card of cards">
+<div class="col-span-12 lg:col-span-6 xl:col-span-3">
+    <div class="card mb-0">
         <div class="flex justify-between mb-4">
             <div>
-                <span class="block text-muted-color font-medium mb-4">{{ card.title }}</span>
-                <div class="text-surface-900 dark:text-surface-0 font-medium text-xl">{{ card.value }}</div>
+                <span class="block text-muted-color font-medium mb-4">{{card?.title}}</span>
+                <div class="text-surface-900 dark:text-surface-0 font-medium text-xl">{{card?.value}}</div>
             </div>
-            <div
-                class="flex items-center justify-center rounded-border"
-                [ngClass]="card.bgColor"
-                style="width: 2.5rem; height: 2.5rem"
-            >
-                <i class="pi !text-xl" [ngClass]="[card.icon, card.iconColor]"></i>
+            <div class="flex items-center justify-center bg-blue-100 dark:bg-blue-400/10 rounded-border" style="width: 2.5rem; height: 2.5rem">
+                <i class="pi pi-shopping-cart text-blue-500 !text-xl"></i>
             </div>
         </div>
-        <span class="text-primary font-medium">{{ card.change }}</span>
-        <span class="text-muted-color"> {{ card.note }}</span>
+        <span class="text-primary font-medium">{{card?.change}} </span>
+        <span class="text-muted-color">{{card?.note}}</span>
     </div>
-
 </div>
