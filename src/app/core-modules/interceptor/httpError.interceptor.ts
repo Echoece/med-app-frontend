@@ -29,7 +29,7 @@ export class HttpErrorInterceptor implements HttpInterceptor {
             this.showErrorMessage('Session expired. Please login again.');
             return;
         }
-
+        console.error(error);
         const errorMessage = this.extractErrorMessage(error);
         this.showErrorMessage(errorMessage);
     }

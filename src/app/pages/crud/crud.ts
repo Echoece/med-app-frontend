@@ -69,7 +69,7 @@ interface ExportColumn {
         <p-table
             #dt
             [value]="products()"
-            [rows]="10"
+            [rows]="20"
             [columns]="cols"
             [paginator]="true"
             [globalFilterFields]="['name', 'country.name', 'representative.name', 'category']"

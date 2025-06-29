@@ -1,9 +1,8 @@
 import { Component, Input } from '@angular/core';
-import { NgClass, NgForOf } from '@angular/common';
 
 @Component({
     selector: 'app-stat-widget-new',
-    imports: [NgClass, NgForOf],
+    imports: [],
     templateUrl: './stat-widget.component.html',
     styleUrl: './stat-widget.component.scss'
 })

@@ -22,7 +22,6 @@ export class AuthInterceptor implements HttpInterceptor {
         }
 
         const token = this.authService.getToken();
-
         if (token) {
             const clonedRequest = req.clone({
                 setHeaders: { Authorization: `Bearer ${token}` },

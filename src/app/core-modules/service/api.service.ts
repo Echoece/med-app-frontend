@@ -26,20 +26,20 @@ export class ApiService {
         return this.http.get<T>(this.buildUrl(url, skipBaseUrl), { params, headers });
     }
 
-    post<T>(url: string, body: any, headers?: HttpHeaders,  skipBaseUrl?: boolean): Observable<T> {
-        return this.http.post<T>(this.buildUrl(url, skipBaseUrl), body, { headers });
+    post<T>(url: string, body: any,  params?: HttpParams, headers?: HttpHeaders,  skipBaseUrl?: boolean): Observable<T> {
+        return this.http.post<T>(this.buildUrl(url, skipBaseUrl), body, { params, headers });
     }
 
-    put<T>(url: string, body: any,  headers?: HttpHeaders , skipBaseUrl?: boolean): Observable<T> {
-        return this.http.put<T>(this.buildUrl(url, skipBaseUrl), body, { headers });
+    put<T>(url: string, body: any, params?: HttpParams,  headers?: HttpHeaders , skipBaseUrl?: boolean): Observable<T> {
+        return this.http.put<T>(this.buildUrl(url, skipBaseUrl), body, { params, headers });
     }
 
-    patch<T>(url: string, body: any,  headers?: HttpHeaders, skipBaseUrl?: boolean): Observable<T> {
-        return this.http.patch<T>(this.buildUrl(url, skipBaseUrl), body, { headers });
+    patch<T>(url: string, body: any,  params?: HttpParams, headers?: HttpHeaders, skipBaseUrl?: boolean): Observable<T> {
+        return this.http.patch<T>(this.buildUrl(url, skipBaseUrl), body, { params, headers });
     }
 
-    delete<T>(url: string,  headers?: HttpHeaders, skipBaseUrl?: boolean): Observable<T> {
-        return this.http.delete<T>(this.buildUrl(url, skipBaseUrl), { headers });
+    delete<T>(url: string,  params?: HttpParams, headers?: HttpHeaders, skipBaseUrl?: boolean): Observable<T> {
+        return this.http.delete<T>(this.buildUrl(url, skipBaseUrl), { params, headers });
     }
 
     private buildUrl(url: string, skipBaseUrl?:boolean) :string {

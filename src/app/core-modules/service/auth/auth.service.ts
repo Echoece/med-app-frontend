@@ -16,7 +16,7 @@ import { LoginResponse } from '../../model/auth/auth.model';
     providedIn: 'root'
 })
 export class AuthService {
-    private readonly authURL = environment.baseUrl + environment.urlVersion + '/auth';
+    private readonly authURL = environment.baseUrl + environment.urlVersion + 'auth';
 
     // The subject is marked private to prevent external components from directly calling .next() and bypassing authentication logic
     private userSubject = new BehaviorSubject<LoginResponse | null>(null);

@@ -4,7 +4,7 @@ import { StatWidgetComponent } from './stat-widget/stat-widget.component';
 
 @Component({
     selector: 'app-dashboardV2',
-    imports: [StatsWidget, StatWidgetComponent],
+    imports: [StatWidgetComponent],
     templateUrl: './dashboard.component.html',
     styleUrl: './dashboard.component.scss'
 })
