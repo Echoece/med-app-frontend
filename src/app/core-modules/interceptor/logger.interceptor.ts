@@ -5,7 +5,7 @@ import { Observable, tap } from 'rxjs';
 
 
 /**
- * this is a logger interceptor, currently we are loggin in the console. But in product a logger service db should be
+ * this is a logger interceptor, currently we are logging in the console. But in product a logger service db should be
  * used
  * */
 @Injectable()

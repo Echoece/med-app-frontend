@@ -7,6 +7,8 @@ import { AuthGuard } from './app/core-modules/interceptor/guard/auth.guard';
 import { Dashboard } from './app/pages/dashboard/dashboard';
 import { DashboardComponent } from './app/core-modules/component/dashboard/dashboard.component';
 import { PatientComponent } from './app/core-modules/component/patient/patient.component';
+import { Oauth2CallbackComponent } from './app/core-modules/component/oauth2-callback/oauth2-callback.component';
+import { VoiceRecorderComponent } from './app/core-modules/component/voice-recorder/voice-recorder.component';
 
 export const appRoutes: Routes = [
     {
@@ -19,6 +21,8 @@ export const appRoutes: Routes = [
             { path: 'pages', loadChildren: () => import('./app/pages/pages.routes') },
             { path: 'v1/dashboard', component: DashboardComponent },
             { path: 'v1/patient', component: PatientComponent },
+            { path: 'oauth2/callback/:provider', component: Oauth2CallbackComponent     },
+            { path: 'voice-recorder', component: VoiceRecorderComponent },
         ],
     },
     { path: 'landing', component: Landing },

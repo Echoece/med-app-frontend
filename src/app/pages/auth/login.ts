@@ -62,6 +62,46 @@ import { isValidEmail } from '../../core-modules/helpers/http.helper';
                             </div>
                             <p-button label="Sign In" styleClass="w-full"
                                       (click)="login()"></p-button>
+
+                            <!-- Social Login Section -->
+                            <div class="text-center mt-6">
+                                <p class="mb-4 text-lg font-semibold">Or sign in with</p>
+                                <div class="flex justify-center gap-6">
+                                    <!-- Google -->
+                                    <button
+                                        type="button"
+                                        aria-label="Login with Google"
+                                        class="p-button p-component p-button-text flex items-center gap-2 text-blue-600 hover:text-blue-800"
+                                        (click)="loginWithProvider('GOOGLE')"
+                                    >
+                                        <i class="pi pi-google text-xl"></i>
+                                        <span>Google</span>
+                                    </button>
+
+                                    <!-- LinkedIn (disabled) -->
+                                    <button
+                                        type="button"
+                                        aria-label="Login with LinkedIn"
+                                        class="p-button p-component p-button-text flex items-center gap-2 text-blue-700 hover:text-blue-800"
+                                        (click)="loginWithProvider('LINKEDIN')"
+                                    >
+                                        <i class="pi pi-linkedin text-xl"></i>
+                                        <span>LinkedIn</span>
+                                    </button>
+
+
+                                    <button
+                                        type="button"
+                                        aria-label="Login with GitHub"
+                                        class="p-button p-component p-button-text flex items-center gap-2 text-gray-800 hover:text-blue-800"
+                                        (click)="loginWithProvider('GITHUB')"
+                                    >
+                                        <i class="pi pi-github text-xl"></i>
+                                        <span>GitHub</span>
+                                    </button>
+                                </div>
+                            </div>
+
                         </div>
                     </div>
                 </div>
@@ -126,5 +166,18 @@ export class Login {
         } else {
             this.errorMessage = 'Something went wrong, please try again';
         }
+    }
+
+    loginWithProvider(provider: 'GOOGLE' | 'LINKEDIN' | 'GITHUB') {
+        this.authService.getGoogleAuthorizationUrl(provider).subscribe(
+            (response) => {
+                if (response.data) {
+                    window.location.href = response.data;
+                }
+            },
+            (error) => {
+                this.service.add({ severity: 'error', summary: 'Error', detail: 'Failed to get authorization URL' });
+            }
+        );
     }
 }

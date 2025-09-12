@@ -33,7 +33,7 @@ import { LayoutService } from '../service/layout.service';
                         />
                     </g>
                 </svg>
-                <span>Med-App</span>
+                <span>Med App</span>
             </a>
         </div>
 

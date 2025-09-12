@@ -1,7 +1,7 @@
 <p-toolbar styleClass="mb-6">
     <ng-template #start>
         <p-button label="New" icon="pi pi-plus" severity="secondary" class="mr-2" (onClick)="openNew()" />
-        <p-button severity="secondary" label="Delete" icon="pi pi-trash" outlined (onClick)="deleteSelectedProducts()" [disabled]="!selectedProducts || !selectedProducts.length" />
+        <p-button severity="secondary" label="Delete" icon="pi pi-trash" outlined (onClick)="deleteSelectedProducts()" [disabled]="!selectedPatients || !selectedPatients.length" />
     </ng-template>
 
     <ng-template #end>
@@ -17,7 +17,7 @@
     [globalFilterFields]="['patientName', 'email', 'phoneNo', 'age', 'gender', 'occupation', 'address']"
     [tableStyle]="{ 'min-width': '75rem' }"
     stripedRows
-    [(selection)]="selectedProducts"
+    [(selection)]="selectedPatients"
     [rowHover]="true"
     dataKey="id"
     currentPageReportTemplate="Showing {first} to {last} of {totalRecords} patients"
@@ -73,7 +73,6 @@
                 Address
                 <p-sortIcon field="address" />
             </th>
-
             <th style="min-width: 12rem">-</th>
         </tr>
     </ng-template>
@@ -112,3 +111,63 @@
         </tr>
     </ng-template>
 </p-table>
+
+<p-dialog [(visible)]="patientDialog" [style]="{width: '450px'}" header="Add New Patient"  [modal]="true">
+    <ng-template #content>
+        <div class="flex flex-col gap-6">
+            <div>
+                <label for="name" class="block font-bold mb-3">Name</label>
+                <input type="text" pInputText id="name" [(ngModel)]="patient.patientName" required autofocus fluid />
+                <small class="text-red-500" *ngIf="submitted && !patient.patientName">Name is required.</small>
+            </div>
+
+            <div>
+                <label for="address" class="block font-bold mb-3">Address</label>
+                <textarea id="address" pTextarea [(ngModel)]="patient.address" required rows="3" cols="20" fluid></textarea>
+            </div>
+
+            <div>
+                <label for="email" class="block font-bold mb-3">Email</label>
+                <input type="text" pInputText id="email" [(ngModel)]="patient.email"  autofocus fluid />
+            </div>
+
+            <div>
+                <label for="phoneNo" class="block font-bold mb-3">Phone No</label>
+                <input type="text" pInputText id="phoneNo" [(ngModel)]="patient.phoneNo"  autofocus fluid />
+            </div>
+
+            <div>
+                <label for="age" class="block font-bold mb-3">Age</label>
+                <input type="number" pInputText id="age" [(ngModel)]="patient.age"  autofocus fluid />
+            </div>
+
+            <div>
+                <label for="occupation" class="block font-bold mb-3">Occupation</label>
+                <input type="text" pInputText id="occupation" [(ngModel)]="patient.occupation"  autofocus fluid />
+            </div>
+
+            <div>
+                <label for="gender" class="block font-bold mb-3">Gender</label>
+                <p-select
+                    [(ngModel)]="patient.gender"
+                    id="gender"
+                    appendTo="body"
+                    inputId="gender"
+                    [options]="genderValues"
+                    optionLabel="label"
+                    optionValue="value"
+                    placeholder="Select a Gender"
+                    fluid
+                />
+            </div>
+
+
+
+        </div>
+    </ng-template>
+
+    <ng-template #footer>
+        <p-button label="Cancel" icon="pi pi-times" text (click)="hideDialog()" />
+        <p-button label="Save" icon="pi pi-check" (click)="onSubmit()" />
+    </ng-template>
+</p-dialog>

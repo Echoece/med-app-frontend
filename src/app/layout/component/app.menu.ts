@@ -38,6 +38,7 @@ export class AppMenu {
 
                     {separator: true},
                     {label: 'Settings', icon: PrimeIcons.MICROCHIP, routerLink: ['v1/settings']},
+                    {label: 'Voice Test', icon: PrimeIcons.MICROCHIP, routerLink: ['voice-recorder']},
                 ]
             },
             {

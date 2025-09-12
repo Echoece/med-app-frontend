@@ -6,6 +6,7 @@ import { Router } from '@angular/router';
 import { MessageService } from 'primeng/api';
 import { validateToken } from '../jwt.service';
 import { LoginResponse } from '../../model/auth/auth.model';
+import { ApiResponse } from '../../model/ApiResponse/ApiResponse';
 
 
 
@@ -169,6 +170,21 @@ export class AuthService {
         }
         return user.permissionList.map(permission => permission.name);
     }
+
+    getGoogleAuthorizationUrl(provider: 'GOOGLE' | 'LINKEDIN' | 'GITHUB') {
+        return this.http.get<ApiResponse<string>>(`${this.authURL}/ouath2/authorization-url/${provider}`);
+    }
+
+    loginWithOAuth2(code: string, provider: 'GOOGLE' | 'LINKEDIN' | 'GITHUB') {
+        const payload = {
+            code: code,
+            provider: provider,
+            payload: {} // If you want to add more, do it here
+        };
+
+        return this.http.post<any>(`${this.authURL}/oauth2/login`, payload);
+    }
+
 }
 
 

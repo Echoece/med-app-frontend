@@ -17,7 +17,7 @@ export class PatientService extends GenericCrudService<Patient>{
         super(api);
     }
 
-    getAllPatientsV2()  {
+    getAllPatients()  {
         return this.getAll(this.patientUrl)
             .pipe(
                 map(response => {
@@ -29,91 +29,25 @@ export class PatientService extends GenericCrudService<Patient>{
                     }
                 }),
                 tap( (response) => {
-                    console.log(response);
                     this.patientListSub.next(response)
                 })
             );
     }
 
-    /*getAllPatients(): Patient[] {
-        return this.dummyData;
+    // subscribe to fetch the data, since http observables are lazy, unless we .subscribe, api calls wont happen.
+    refreshPatients() {
+        this.getAllPatients().subscribe({
+            error: (err) => console.error('Failed to load patients', err)
+        });
     }
 
-    addPatient(patient: Patient) {
-        this.dummyData.push(patient);
+    createPatient(patient: Patient) {
+        return this.create(this.patientUrl, patient);
     }
 
-    deletePatient(id: number | null | undefined) {
-        if (id != null || id == undefined)
-            this.dummyData = this.dummyData.filter(d => d.id !== id);
+    updatePatient(patient: Patient, id: number) {
+        return this.partialUpdate(this.patientUrl, id , patient);
     }
 
-    getPatientById(id: number) {
-        return this.dummyData.find(d => d.id == id);
-    }
-
-
-    private dummyData : Patient[] = [
-        {
-            "id": 1,
-            "patientNo": "11",
-            "patientName": "Main Uddin",
-            "email": "main@gmail.com",
-            "phoneNo": "43576547",
-            "age": 55,
-            "gender": "MALE",
-            "occupation": "Job",
-            "address": "Chittagong, 18/2 green road, ispahani moar,  18/2 green road, ispahani moar, ",
-            "doctor": null,
-            "patientCreatedDate": null,
-            "dob": null,
-            "referredBy": null
-        },
-        {
-            "id": 2,
-            "patientNo": "12",
-            "patientName": "Razia Sultana",
-            "email": "razia.sultana@example.com",
-            "phoneNo": "01711223344",
-            "age": 42,
-            "gender": "FEMALE",
-            "occupation": "Teacher",
-            "address": "Dhaka",
-            "doctor": null,
-            "patientCreatedDate": null,
-            "dob": null,
-            "referredBy": "Friend"
-        },
-        {
-            "id": 3,
-            "patientNo": "13",
-            "patientName": "Kamal Hossain",
-            "email": "kamal.hossain@example.com",
-            "phoneNo": "01899887766",
-            "age": 36,
-            "gender": "MALE",
-            "occupation": "Engineer",
-            "address": "Sylhet",
-            "doctor": null,
-            "patientCreatedDate": null,
-            "dob": null,
-            "referredBy": "Facebook"
-        },
-        {
-            "id": 4,
-            "patientNo": "14",
-            "patientName": "Nusrat Jahan",
-            "email": "nusrat.jahan@example.com",
-            "phoneNo": "01677889900",
-            "age": 29,
-            "gender": "FEMALE",
-            "occupation": "Student",
-            "address": "Rajshahi",
-            "doctor": null,
-            "patientCreatedDate": null,
-            "dob": null,
-            "referredBy": "Online Ad"
-        }
-    ];*/
 
 }
