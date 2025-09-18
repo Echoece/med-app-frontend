@@ -1,0 +1,10 @@
+<div>
+    <button (click)="recording ? stopRecording() : startRecording()">
+        {{ recording ? 'Stop Recording' : 'Start Recording' }}
+    </button>
+</div>
+
+<div *ngIf="transcription">
+    <h3>Transcription Result:</h3>
+    <p>{{ transcription }}</p>
+</div>

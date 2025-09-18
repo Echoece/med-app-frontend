@@ -43,10 +43,7 @@ export class ApiService {
     }
 
     private buildUrl(url: string, skipBaseUrl?:boolean) :string {
-        if (skipBaseUrl)
-            return url;
-
-        return `${this.baseUrl}${url}`;
+        return skipBaseUrl? url : `${this.baseUrl}${url}`;
     }
 
     // Centralized headers, e.g., for authorization tokens or any custom tokens
