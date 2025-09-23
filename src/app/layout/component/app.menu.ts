@@ -22,6 +22,14 @@ export class AppMenu {
     ngOnInit() {
         this.model = [
             {
+                label: 'Attendance Management',
+                items: [
+                    {label: 'Employee', icon: PrimeIcons.USERS, routerLink: ['/attendance/attendance_employee']},
+                    {label: 'Attendance Report', icon: PrimeIcons.BRIEFCASE, routerLink: ['/attendance/attendance_home']},
+                    {label: 'Settings', icon: PrimeIcons.DESKTOP, routerLink: ['/attendance/attendance_settings']},
+                ]
+            },
+            {
                 label: 'Home',
                 items: [{ label: 'Dashboard', icon: 'pi pi-fw pi-home', routerLink: ['/'] }]
             },

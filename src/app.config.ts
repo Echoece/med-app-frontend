@@ -11,7 +11,7 @@ import { provideRouter, withEnabledBlockingInitialNavigation, withInMemoryScroll
 import Aura from '@primeng/themes/aura';
 import { providePrimeNG } from 'primeng/config';
 import { appRoutes } from './app.routes';
-import { MessageService } from 'primeng/api';
+import { ConfirmationService, MessageService } from 'primeng/api';
 import { HttpErrorInterceptor } from './app/core-modules/interceptor/httpError.interceptor';
 import { AuthInterceptor } from './app/core-modules/interceptor/auth.interceptor';
 import { LanguageInterceptor } from './app/core-modules/interceptor/language.interceptor';
@@ -24,6 +24,7 @@ export const appConfig: ApplicationConfig = {
         provideAnimationsAsync(),
         providePrimeNG({ theme: { preset: Aura, options: { darkModeSelector: '.app-dark' } } }),
         MessageService,
+        ConfirmationService,
         {
             provide: HTTP_INTERCEPTORS,
             useClass: AuthInterceptor,

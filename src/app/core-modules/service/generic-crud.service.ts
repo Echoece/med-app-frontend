@@ -3,8 +3,11 @@ import { Observable } from 'rxjs';
 import { HttpHeaders, HttpParams } from '@angular/common/http';
 import { ApiResponse, Page } from '../model/ApiResponse/ApiResponse';
 import { map } from 'rxjs/operators';
+import { Injectable } from '@angular/core';
 
-
+@Injectable({
+    providedIn: 'root'
+})
 export class GenericCrudService<T> {
 
     constructor(private http: ApiService) {

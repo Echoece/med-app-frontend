@@ -1,0 +1,148 @@
+<div class="w-full p-4 bg-gray-100 rounded-lg shadow-xl">
+    <h1 class="text-xl font-bold">Attendance Management</h1>
+    <p-button label="New" icon="pi pi-plus" severity="secondary" class="mr-2" (onClick)="openNew()"></p-button>
+</div>
+
+<p-table
+    #dt
+    [value]="attendanceList"
+    [columns]="cols"
+    [paginator]="true"
+    [globalFilterFields]="[]"
+    [tableStyle]="{ 'min-width': '75rem' }"
+    stripedRows
+    [(selection)]="selectedAttendance"
+    [rowHover]="true"
+    dataKey="id"
+    currentPageReportTemplate="Showing {first} to {last} of {totalRecords} Attendance"
+    [showCurrentPageReport]="true"
+    [rows]="20"
+    [rowsPerPageOptions]="[20, 50, 100]"
+>
+
+    <ng-template #caption>
+        <div class="flex items-center justify-between">
+            <h5 class="m-0">Attendance Report</h5>
+            <p-iconfield>
+                <p-inputicon styleClass="pi pi-search" />
+                <input pInputText type="text" (input)="onGlobalFilter(dt, $event)" placeholder="Search..." />
+            </p-iconfield>
+        </div>
+    </ng-template>
+
+    <ng-template #header>
+        <tr>
+            <th style="width: 3rem">
+                <p-tableHeaderCheckbox />
+            </th>
+            <th pSortableColumn="date" style="min-width: 7rem">
+                Date
+                <p-sortIcon field="date" />
+            </th>
+            <th pSortableColumn="employeeName" style="min-width:12rem">
+                Employee Name
+                <p-sortIcon field="employeeName" />
+            </th>
+            <th pSortableColumn="email" style="min-width: 10rem">
+                Email
+                <p-sortIcon field="email" />
+            </th>
+            <th pSortableColumn="type" style="min-width:10rem">
+                Type
+                <p-sortIcon field="type" />
+            </th>
+            <th pSortableColumn="comment" style="min-width: 5rem">
+                Comment
+                <p-sortIcon field="comment" />
+            </th>
+            <th pSortableColumn="designation" style="min-width: 8rem">
+                Designation
+                <p-sortIcon field="designation" />
+            </th>
+            <th style="min-width: 12rem">-</th>
+        </tr>
+    </ng-template>
+
+
+    <ng-template #body let-attendance>
+        <tr>
+            <td style="width: 3rem">
+                <p-tableCheckbox [value]="attendance" />
+            </td>
+            <td style="min-width: 5rem">{{attendance.date | date: 'medium'}}</td>
+            <td style="min-width:12rem">
+                {{attendance.employee.user.username}}
+            </td>
+            <td style="min-width: 10rem">
+                {{attendance.employee.user.email}}
+            </td>
+            <td style="min-width:10rem">
+                {{attendance.type}}
+            </td>
+            <td style="min-width: 5rem">
+                {{attendance.comment}}
+            </td>
+            <td style="min-width: 8rem">
+                {{attendance.employee.designation}}
+            </td>
+            <td>
+                <p-button icon="pi pi-pencil" class="mr-2" [rounded]="true" [outlined]="true" (click)="editAttendance(attendance)" />
+                <p-button icon="pi pi-trash" severity="danger" [rounded]="true" [outlined]="true" (click)="deleteAttendance(attendance)" />
+            </td>
+        </tr>
+    </ng-template>
+
+</p-table>
+
+<p-dialog [(visible)]="attendanceDialogue" [style]="{width: '550px'}" header="Add New Attendance"  [modal]="true">
+    <ng-template #content>
+<!--        <div class="flex flex-col gap-6">-->
+
+<!--            <div>-->
+<!--                <label for="occupation" class="block font-bold mb-3">Comment</label>-->
+<!--                <input type="text" pInputText id="occupation" [(ngModel)]="attendance.comment"  autofocus fluid />-->
+<!--            </div>-->
+
+<!--            <div>-->
+<!--                <label for="email" class="block font-bold mb-3">Email</label>-->
+<!--                <input type="text" pInputText id="email" [(ngModel)]="attendance.comment"  autofocus fluid />-->
+<!--            </div>-->
+
+<!--            <div>-->
+<!--                <label for="type" class="block font-bold mb-3">Type</label>-->
+<!--                <p-select-->
+<!--                    [(ngModel)]="attendance.type"-->
+<!--                    id="type"-->
+<!--                    appendTo="body"-->
+<!--                    inputId="type"-->
+<!--                    [options]="attendanceTypes"-->
+<!--                    optionLabel="label"-->
+<!--                    optionValue="value"-->
+<!--                    placeholder="Select a Type"-->
+<!--                    fluid-->
+<!--                />-->
+<!--            </div>-->
+
+<!--        </div>-->
+
+        <div class="card flex flex-col gap-4">
+            <div class="grid grid-cols-12 gap-4 grid-cols-12 gap-2">
+                <label for="name3" class="flex items-center col-span-12 mb-2 md:col-span-2 md:mb-0">Name</label>
+                <div class="col-span-12 md:col-span-10">
+                    <input pInputText id="name3" type="text" />
+                </div>
+            </div>
+            <div class="grid grid-cols-12 gap-4 grid-cols-12 gap-2">
+                <label for="email3" class="flex items-center col-span-12 mb-2 md:col-span-2 md:mb-0">Email</label>
+                <div class="col-span-12 md:col-span-10">
+                    <input pInputText id="email3" type="text" />
+                </div>
+            </div>
+        </div>
+    </ng-template>
+
+    <ng-template #footer>
+        <p-button label="Cancel" icon="pi pi-times" text (click)="hideDialog()" />
+        <p-button label="Save" icon="pi pi-check" (click)="onSubmit()" />
+    </ng-template>
+</p-dialog>
