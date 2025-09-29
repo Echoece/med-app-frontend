@@ -28,6 +28,8 @@ export class AuthService {
     /* Why use asObservable(): Prevents external code from calling .next() on the subject (encapsulation). Follows the principle of least privilege.*/
     user$ = this.userSubject.asObservable();
 
+    public isLoggingOut: boolean = false;
+
     constructor(
         private http: HttpClient,
         private router: Router,
@@ -63,10 +65,12 @@ export class AuthService {
 
 
     logout() {
+        this.isLoggingOut = true;
         this.http.post(`${this.authURL}/logout`, {}).subscribe(() => {
             this.removeUserDataFromLocalStorage();
             this.userSubject.next(null);
             this.router.navigate(['/login']);
+            this.isLoggingOut = false;
         });
     }
 
@@ -140,7 +144,7 @@ export class AuthService {
 
     private listenToStorageChanges() {
         window.addEventListener('storage', (event) => {
-            if (event.key === 'token' && !event.newValue) {
+            if (event.key === 'token' && !event.newValue && !this.isLoggingOut) {
                 // User logged out in another tab
                 this.userSubject.next(null);
                 this.router.navigate(['/login']);

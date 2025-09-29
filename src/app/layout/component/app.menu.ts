@@ -25,11 +25,12 @@ export class AppMenu {
                 label: 'Attendance Management',
                 items: [
                     {label: 'Employee', icon: PrimeIcons.USERS, routerLink: ['/attendance/attendance_employee']},
-                    {label: 'Attendance Report', icon: PrimeIcons.BRIEFCASE, routerLink: ['/attendance/attendance_home']},
+                    {label: 'Attendance Management', icon: PrimeIcons.BRIEFCASE, routerLink: ['/attendance/attendance_home']},
+                    {label: 'Attendance Report', icon: PrimeIcons.BRIEFCASE, routerLink: ['/attendance/attendance_report']},
                     {label: 'Settings', icon: PrimeIcons.DESKTOP, routerLink: ['/attendance/attendance_settings']},
                 ]
             },
-            {
+            /*{
                 label: 'Home',
                 items: [{ label: 'Dashboard', icon: 'pi pi-fw pi-home', routerLink: ['/'] }]
             },
@@ -161,7 +162,7 @@ export class AppMenu {
                         target: '_blank'
                     }
                 ]
-            }
+            }*/
         ];
     }
 }

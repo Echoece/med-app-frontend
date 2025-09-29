@@ -10,7 +10,7 @@ import { Injectable } from '@angular/core';
 })
 export class GenericCrudService<T> {
 
-    constructor(private http: ApiService) {
+    constructor(protected http: ApiService) {
     }
 
     create(url: string, body: T, params?:HttpParams, headers?: HttpHeaders, skipBaseUrl: boolean = false): Observable<ApiResponse<T>> {

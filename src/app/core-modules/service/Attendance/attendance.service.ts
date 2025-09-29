@@ -4,7 +4,7 @@ import { HttpParams } from '@angular/common/http';
 import { map } from 'rxjs/operators';
 import { GenericCrudService } from '../generic-crud.service';
 import { AttendanceResponse } from '../../model/employee_management/attendance.model';
-import { Page } from '../../model/ApiResponse/ApiResponse';
+import { ApiResponse, Page } from '../../model/ApiResponse/ApiResponse';
 
 @Injectable({ providedIn: 'root'})
 export class AttendanceService extends GenericCrudService<AttendanceResponse>{
@@ -18,7 +18,7 @@ export class AttendanceService extends GenericCrudService<AttendanceResponse>{
     }
 
     getAttendanceList() {
-        return this.getAll(`${this.attendanceUrl}/list`)
+        return this.getAll(`${this.attendanceUrl}/list-v2`)
             .pipe(
                 map(response => {
                     if (response.paginated) {
@@ -33,9 +33,28 @@ export class AttendanceService extends GenericCrudService<AttendanceResponse>{
     }
 
     refreshAttendance(){
-        this.getAttendanceList().subscribe({
+        this.getAttendanceList()
+            .subscribe({
             error: (err) => console.log('failed to load attendance', err)
         })
+    }
+
+    updateAttendance(attendance: AttendanceResponse, id: number) {
+        return this.partialUpdate(`${this.attendanceUrl}`, id, attendance)
+    }
+
+    deleteAttendance(id: number) {
+        return this.delete(this.attendanceUrl, id);
+    }
+
+    deleteMultipleAttendance(ids:number[]) {
+        console.log(ids);
+        let params = new HttpParams();
+        ids.forEach(id => {
+            params = params.append('ids', id.toString()); // append each id
+        });
+
+        return this.http.delete(`${this.attendanceUrl}/batch-delete`, params );
     }
 
 

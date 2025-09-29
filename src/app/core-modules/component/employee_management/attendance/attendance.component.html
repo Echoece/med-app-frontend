@@ -1,7 +1,13 @@
-<div class="w-full p-4 bg-gray-100 rounded-lg shadow-xl">
-    <h1 class="text-xl font-bold">Attendance Management</h1>
-    <p-button label="New" icon="pi pi-plus" severity="secondary" class="mr-2" (onClick)="openNew()"></p-button>
-</div>
+<p-toolbar styleClass="mb-6">
+    <ng-template #start>
+        <p-button label="New" icon="pi pi-plus" severity="secondary" class="mr-2" (onClick)="openNew()" />
+        <p-button severity="secondary" label="Delete" icon="pi pi-trash" outlined (onClick)="deleteSelectedProducts()" [disabled]="!selectedAttendance || !selectedAttendance.length" />
+    </ng-template>
+
+    <ng-template #end>
+        <p-button label="Export" icon="pi pi-upload" severity="secondary" (onClick)="exportCSV()" />
+    </ng-template>
+</p-toolbar>
 
 <p-table
     #dt
@@ -69,7 +75,8 @@
             <td style="width: 3rem">
                 <p-tableCheckbox [value]="attendance" />
             </td>
-            <td style="min-width: 5rem">{{attendance.date | date: 'medium'}}</td>
+            <td style="min-width: 5rem">{{attendance.date | date:'medium'}}</td>
+
             <td style="min-width:12rem">
                 {{attendance.employee.user.username}}
             </td>
@@ -94,50 +101,52 @@
 
 </p-table>
 
-<p-dialog [(visible)]="attendanceDialogue" [style]="{width: '550px'}" header="Add New Attendance"  [modal]="true">
+<p-dialog [(visible)]="attendanceDialogue" [style]="{width: '90vw', maxWidth: '550px', height: '90vh', maxHeight:'700px'}" header="Add New Attendance"  [modal]="true">
     <ng-template #content>
-<!--        <div class="flex flex-col gap-6">-->
-
-<!--            <div>-->
-<!--                <label for="occupation" class="block font-bold mb-3">Comment</label>-->
-<!--                <input type="text" pInputText id="occupation" [(ngModel)]="attendance.comment"  autofocus fluid />-->
-<!--            </div>-->
-
-<!--            <div>-->
-<!--                <label for="email" class="block font-bold mb-3">Email</label>-->
-<!--                <input type="text" pInputText id="email" [(ngModel)]="attendance.comment"  autofocus fluid />-->
-<!--            </div>-->
-
-<!--            <div>-->
-<!--                <label for="type" class="block font-bold mb-3">Type</label>-->
-<!--                <p-select-->
-<!--                    [(ngModel)]="attendance.type"-->
-<!--                    id="type"-->
-<!--                    appendTo="body"-->
-<!--                    inputId="type"-->
-<!--                    [options]="attendanceTypes"-->
-<!--                    optionLabel="label"-->
-<!--                    optionValue="value"-->
-<!--                    placeholder="Select a Type"-->
-<!--                    fluid-->
-<!--                />-->
-<!--            </div>-->
-
-<!--        </div>-->
-
         <div class="card flex flex-col gap-4">
             <div class="grid grid-cols-12 gap-4 grid-cols-12 gap-2">
-                <label for="name3" class="flex items-center col-span-12 mb-2 md:col-span-2 md:mb-0">Name</label>
+                <label for="comment" class="flex items-center col-span-12 mb-2 md:col-span-2 md:mb-0">Comment</label>
                 <div class="col-span-12 md:col-span-10">
-                    <input pInputText id="name3" type="text" />
+                    <input [(ngModel)]="attendance.comment" pInputText id="comment" type="text" />
                 </div>
             </div>
+
             <div class="grid grid-cols-12 gap-4 grid-cols-12 gap-2">
-                <label for="email3" class="flex items-center col-span-12 mb-2 md:col-span-2 md:mb-0">Email</label>
+                <label for="type" class="flex items-center col-span-12 mb-2 md:col-span-2 md:mb-0">Type</label>
                 <div class="col-span-12 md:col-span-10">
-                    <input pInputText id="email3" type="text" />
+                    <p-select id="type" [(ngModel)]="attendance.type" [options]="attendanceTypes" optionLabel="label" optionValue="value" placeholder="Select attendance type" />
                 </div>
             </div>
+
+            <div class="grid grid-cols-12 gap-4 grid-cols-12 gap-2">
+                <label for="time" class="flex items-center col-span-12 mb-2 md:col-span-2 md:mb-0">Date</label>
+                <div class="col-span-12 md:col-span-10">
+                    <p-calendar
+                        id="time"
+                        [(ngModel)]="attendance.date"
+                        [showTime]="true"
+                        dateFormat="yy-mm-dd"
+                        hourFormat="12"
+                    ></p-calendar>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 gap-4 grid-cols-12 gap-2">
+                <label for="employee2" class="flex items-center col-span-12 mb-2 md:col-span-2 md:mb-0">Employee</label>
+                <div class="col-span-12 md:col-span-10">
+                    <p-dropdown
+                        id="employee2"
+                        [(ngModel)]="attendance.employee"
+                        [options]="employeeList"
+                        optionLabel="user.username"
+                        placeholder="Select Employee"
+                        [filter]="true"
+                        filterPlaceholder="search"
+                        [showClear]="true"
+                    />
+                </div>
+            </div>
+
         </div>
     </ng-template>
 
@@ -146,3 +155,5 @@
         <p-button label="Save" icon="pi pi-check" (click)="onSubmit()" />
     </ng-template>
 </p-dialog>
+
+<p-confirmdialog [style]="{ width: '450px' }" />

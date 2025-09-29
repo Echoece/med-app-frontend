@@ -24,12 +24,12 @@ export class HttpErrorInterceptor implements HttpInterceptor {
 
     private handleErrorResponse(error: HttpErrorResponse): void {
         // Handle 401 Unauthorized
-        if (error.status === 401) {
+        if (error.status === 401 && !this.authService.isLoggingOut) {
             this.authService.logout();
             this.showErrorMessage('Session expired. Please login again.');
             return;
         }
-        console.error(error);
+        console.error();
         const errorMessage = this.extractErrorMessage(error);
         this.showErrorMessage(errorMessage);
     }
@@ -40,28 +40,25 @@ export class HttpErrorInterceptor implements HttpInterceptor {
      * then a fallback string is used.
      * */
 
+
     private extractErrorMessage(error: HttpErrorResponse): string {
         const customError = error.error as CustomError;
 
         // 1. Check for detailed field validation errors
-        if (customError?.error?.error?.details?.length) {
-            return customError.error.error.details
+        if (customError?.error?.details?.length) {
+            return customError.error.details
                 .map(d => d.fieldName ? `${d.fieldName}: ${d.message}` : d.message)
                 .join('\n');
         }
 
         // 2. Check for main error message
-        if (customError?.error?.error?.message) {
-            return customError.error.error.message;
+        if (customError?.error?.message) {
+            return customError.error.message;
         }
 
         // 3. Check for alternative error message locations
         if (customError?.error?.message) {
             return customError.error.message;
-        }
-
-        if (customError?.message) {
-            return customError.message;
         }
 
         // 4. Fallback to HTTP status messages
@@ -98,9 +95,8 @@ export class HttpErrorInterceptor implements HttpInterceptor {
 /**
  * error response interface - according to backend error response format.
  * */
-
 interface CustomError {
-    error?: {
+
         error?: {
             name : string;
             statusCode : number;
@@ -108,9 +104,6 @@ interface CustomError {
             message : string;
             details?: ErrorDetail[];
         };
-        message?: string;
-    };
-    message?: string;
 }
 
 

@@ -13,30 +13,32 @@ export enum AttendanceType{
 
 
 export interface User {
-    id: number;
-    email: string;
-    username: string;
+    id?: number;
+    email?: string;
+    username?: string;
+    password?: string;
 }
 
 export interface Employee {
-    id: number;
-    phoneNumber: string;
-    address: string;
-    nid: string;
-    gender: string;
-    designation: string;
-    age: number;
-    salary: number;
-    isActive: boolean;
-    user: User;
+    id?: number;
+    phoneNumber?: string;
+    address?: string;
+    nid?: string;
+    gender?: string;
+    designation?: string;
+    age?: number;
+    salary?: number;
+    isActive?: boolean;
+    user?: User;
 }
 
 export interface AttendanceResponse {
-    id: number;
+    id?: number;
     requestIp?: string;
-    employee: Employee;
-    date: string;
-    type: string;
-    comment: string;
+    employee?: Employee;
+    date?: Date |null;
+    type?: AttendanceType;
+    comment?: string;
+    employeeId?: number|null;
 }
 
